@@ -1434,10 +1434,10 @@
 
     <div class="menu-container" id="menuContainer">
         <div id="detailsButton" class="menu-button">
-            <img src="https://raw.githubusercontent.com/HansenHomeAI/FigmaSVGButtons/main/DetailsIconDefault.svg" alt="Details" draggable="false">
+            <img src="assets/shared-icons/FigmaSVGButtons/DetailsIconDefault.svg" alt="Details" draggable="false">
         </div>
         <div id="compassButton" class="menu-button">
-            <img id="compassIcon" src="https://raw.githubusercontent.com/HansenHomeAI/FigmaSVGButtons/main/NorthOutline.svg" alt="Compass" draggable="false">
+            <img id="compassIcon" src="assets/shared-icons/FigmaSVGButtons/NorthOutline.svg" alt="Compass" draggable="false">
         </div>
         <div id="holeCarousel" class="hole-carousel" role="group" aria-label="Hole selector">
             <button id="holePrevButton" class="hole-nav-button" type="button" aria-label="Previous hole">
@@ -1575,7 +1575,7 @@
     <!-- TapDot popup: photo carousel (tap left/right to navigate), caption at bottom -->
     <div id="tapdotPopup" class="tapdot-popup">
         <button type="button" class="tapdot-popup-close" id="tapdotPopupClose" aria-label="Close">
-            <img src="https://raw.githubusercontent.com/HansenHomeAI/FigmaSVGButtons/main/Close2IconDefault.svg" alt="" draggable="false">
+            <img src="assets/shared-icons/FigmaSVGButtons/Close2IconDefault.svg" alt="" draggable="false">
         </button>
         <div class="tapdot-popup-content">
             <div class="tapdot-photo-wrap">
@@ -1603,7 +1603,7 @@
     <div id="detailsBox" class="details-box">
         <!-- Fullscreen button moved to upper right corner of details box -->
         <div id="fullscreenButton" class="details-fullscreen-button">
-            <img src="https://raw.githubusercontent.com/HansenHomeAI/FigmaSVGButtons/main/FullScreenIconDefault.svg" alt="Fullscreen" draggable="false">
+            <img src="assets/shared-icons/FigmaSVGButtons/FullScreenIconDefault.svg" alt="Fullscreen" draggable="false">
         </div>
         <div class="details-content" id="detailsContent">
             <div class="details-inner" id="detailsInner">
@@ -2346,8 +2346,8 @@
     const textureLoader = new TextureLoader();
     const iconTextures = {};
     const iconsToLoad = [
-        { name: 'info', url: 'https://raw.githubusercontent.com/HansenHomeAI/WhiteInfoIcon/main/3TestIcons-8.png' },
-        { name: 'camera', url: 'https://raw.githubusercontent.com/HansenHomeAI/WhiteCameraIcon/main/3TestIcons-9.png' },
+        { name: 'info', url: 'assets/shared-icons/WhiteInfoIcon/3TestIcons-8.png' },
+        { name: 'camera', url: 'assets/shared-icons/WhiteCameraIcon/3TestIcons-9.png' },
     ];
 
     let iconsLoaded = 0;
@@ -3372,8 +3372,8 @@
         if (!compassIcon) return;
         
         const mode = (parameters.compass.northButtonMode || 'north').toLowerCase();
-        const outlineIcon = 'https://raw.githubusercontent.com/HansenHomeAI/FigmaSVGButtons/main/NorthOutline.svg';
-        const filledIcon = 'https://raw.githubusercontent.com/HansenHomeAI/FigmaSVGButtons/main/NorthFilled.svg';
+        const outlineIcon = 'assets/shared-icons/FigmaSVGButtons/NorthOutline.svg';
+        const filledIcon = 'assets/shared-icons/FigmaSVGButtons/NorthFilled.svg';
         
         let targetSrc = outlineIcon;
         let iconRotation = 0;
@@ -5293,7 +5293,7 @@
     function openDetails() {
         isDetailsOpen = true;
         detailsBox.classList.add('show');
-        animateIconChange(detailsButton.querySelector('img'), 'https://raw.githubusercontent.com/HansenHomeAI/FigmaSVGButtons/main/Close2IconDefault.svg');
+        animateIconChange(detailsButton.querySelector('img'), 'assets/shared-icons/FigmaSVGButtons/Close2IconDefault.svg');
         overlayUI.classList.add('active');
         updateScrollbar();
     }
@@ -5301,17 +5301,17 @@
     function closeDetails() {
         isDetailsOpen = false;
         detailsBox.classList.remove('show');
-        animateIconChange(detailsButton.querySelector('img'), 'https://raw.githubusercontent.com/HansenHomeAI/FigmaSVGButtons/main/DetailsIconDefault.svg');
+        animateIconChange(detailsButton.querySelector('img'), 'assets/shared-icons/FigmaSVGButtons/DetailsIconDefault.svg');
         overlayUI.classList.remove('active');
     }
 
     detailsButton.addEventListener('click', () => {
         const img = detailsButton.querySelector('img');
         if (isDetailsOpen) {
-            animateIconChange(img, 'https://raw.githubusercontent.com/HansenHomeAI/FigmaSVGButtons/main/DetailsIconDefault.svg');
+            animateIconChange(img, 'assets/shared-icons/FigmaSVGButtons/DetailsIconDefault.svg');
             closeDetails();
         } else {
-            animateIconChange(img, 'https://raw.githubusercontent.com/HansenHomeAI/FigmaSVGButtons/main/Close2IconDefault.svg');
+            animateIconChange(img, 'assets/shared-icons/FigmaSVGButtons/Close2IconDefault.svg');
             openDetails();
         }
     });
@@ -5336,14 +5336,14 @@
         let newSrc;
         if (document.fullscreenElement) {
             await document.exitFullscreen().catch(() => {});
-            newSrc = 'https://raw.githubusercontent.com/HansenHomeAI/FigmaSVGButtons/main/FullScreenIconDefault.svg';
+            newSrc = 'assets/shared-icons/FigmaSVGButtons/FullScreenIconDefault.svg';
         } else {
             try {
                 await document.documentElement.requestFullscreen();
-                newSrc = 'https://raw.githubusercontent.com/HansenHomeAI/FigmaSVGButtons/main/MinimizeIconDefault.svg';
+                newSrc = 'assets/shared-icons/FigmaSVGButtons/MinimizeIconDefault.svg';
             } catch (err) {
                 console.error(`Error: ${err.message} (${err.name})`);
-                newSrc = 'https://raw.githubusercontent.com/HansenHomeAI/FigmaSVGButtons/main/FullScreenIconDefault.svg';
+                newSrc = 'assets/shared-icons/FigmaSVGButtons/FullScreenIconDefault.svg';
             }
         }
         animateIconChange(img, newSrc);
@@ -5352,9 +5352,9 @@
     function updateFullscreenIcon() {
         const img = fullscreenButton.querySelector('img');
         if (document.fullscreenElement) {
-            animateIconChange(img, 'https://raw.githubusercontent.com/HansenHomeAI/FigmaSVGButtons/main/MinimizeIconDefault.svg');
+            animateIconChange(img, 'assets/shared-icons/FigmaSVGButtons/MinimizeIconDefault.svg');
         } else {
-            animateIconChange(img, 'https://raw.githubusercontent.com/HansenHomeAI/FigmaSVGButtons/main/FullScreenIconDefault.svg');
+            animateIconChange(img, 'assets/shared-icons/FigmaSVGButtons/FullScreenIconDefault.svg');
         }
     }
 
